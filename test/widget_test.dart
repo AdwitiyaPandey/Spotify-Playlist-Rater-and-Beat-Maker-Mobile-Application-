@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:spotify_playlist_rater/pages/login_page.dart';
+
+void main() {
+  testWidgets('login page displays Loopxora sign-in options', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    expect(find.text('Loopxora'), findsOneWidget);
+    expect(find.textContaining('Demo username:'), findsOneWidget);
+    expect(find.text('Login with Spotify'), findsOneWidget);
+    expect(find.text('Sign In'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
+  });
+
+  testWidgets('login page reports empty credentials', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    await tester.enterText(find.byType(TextField).first, '');
+    await tester.enterText(find.byType(TextField).last, '');
+
+    final signInButton = find.text('Sign In');
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter your email and password.'), findsOneWidget);
+  });
+}
