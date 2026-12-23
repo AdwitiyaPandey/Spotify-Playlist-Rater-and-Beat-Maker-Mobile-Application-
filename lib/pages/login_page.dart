@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'dashboard_page.dart';
 import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -48,12 +49,12 @@ class _LoginPageState extends State<LoginPage> {
             _demoUsername.toLowerCase() ||
         _passwordController.text != _demoPassword) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Use the demo username and password shown.')),
+      const SnackBar(content: Text('Use the demo username and password shown.')),
       );
       return;
     }
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const _DemoDashboardPage()),
+      MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
     );
   }
 
@@ -120,27 +121,6 @@ class _LoginPageState extends State<LoginPage> {
               child: const Text('Create an account'),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DemoDashboardPage extends StatelessWidget {
-  const _DemoDashboardPage();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text('Loopxora Dashboard'),
-        backgroundColor: Colors.black,
-      ),
-      body: const Center(
-        child: Text(
-          'Welcome to Loopxora!',
-          style: TextStyle(color: Colors.white, fontSize: 24),
         ),
       ),
     );

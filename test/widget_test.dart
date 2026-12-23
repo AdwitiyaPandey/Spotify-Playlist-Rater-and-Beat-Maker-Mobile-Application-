@@ -30,4 +30,16 @@ void main() {
 
     expect(find.text('Enter your email and password.'), findsOneWidget);
   });
+
+  testWidgets('successful sign-in opens the dashboard bottom navigation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.text('Analytic'), findsOneWidget);
+  });
 }
