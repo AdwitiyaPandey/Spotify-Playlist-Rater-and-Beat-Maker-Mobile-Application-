@@ -1,29 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class BottomNavigationWidget extends StatefulWidget {
-  const BottomNavigationWidget({super.key});
+class BottomNavigationWidget extends StatelessWidget {
+  const BottomNavigationWidget({
+    super.key,
+    required this.currentIndex,
+    required this.onItemTapped,
+  });
 
-  @override
-  State<BottomNavigationWidget> createState() => _BottomNavigationWidgetState();
-}
-
-class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
-  int selectedIndex = 0;
-
-  void onItemTapped(int index) {
-    setState(() {
-      selectedIndex = index;
-    });
-  }
+  final int currentIndex;
+  final ValueChanged<int> onItemTapped;
 
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
-      currentIndex: selectedIndex,
+      currentIndex: currentIndex,
       onTap: onItemTapped,
 
-      selectedItemColor: Colors.blue,
+      selectedItemColor: Colors.white,
       unselectedItemColor: Colors.grey,
+      backgroundColor: Colors.black,
 
       type: BottomNavigationBarType.fixed,
 

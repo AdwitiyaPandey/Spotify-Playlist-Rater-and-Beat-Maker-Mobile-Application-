@@ -1,8 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spotify_playlist_rater/pages/dashboard_page.dart';
 import 'package:spotify_playlist_rater/pages/login_page.dart';
 
 void main() {
+  testWidgets('dashboard shows analytics for the Analytic tab', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
+
+    expect(find.text('Playlist Analysis'), findsOneWidget);
+
+    await tester.tap(find.text('Discover'));
+    await tester.pump();
+    expect(find.text('Playlist Analysis'), findsNothing);
+
+    await tester.tap(find.text('Analytic'));
+    await tester.pump();
+    expect(find.text('Playlist Analysis'), findsOneWidget);
+  });
+
   testWidgets('login page displays Loopxora sign-in options', (
     WidgetTester tester,
   ) async {
