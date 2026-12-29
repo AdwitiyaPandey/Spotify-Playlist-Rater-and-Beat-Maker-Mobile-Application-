@@ -58,6 +58,8 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
             _inputCard(),
             const SizedBox(height: 16),
             _playlistCard(),
+            const SizedBox(height: 16),
+            _ratingCard(),
           ],
         ),
       ),
@@ -109,6 +111,31 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                 Text('Created by: Adwi', style: TextStyle(color: _muted)),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _ratingCard() {
+    return _box(
+      child: const Column(
+        children: [
+          Text('Overall Rating', style: TextStyle(color: _muted)),
+          SizedBox(height: 8),
+          Text(
+            '7.4',
+            style: TextStyle(
+              color: _green,
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text('/ 10', style: TextStyle(color: _muted, fontSize: 12)),
+          SizedBox(height: 8),
+          Text(
+            'Decent flow with slow transitions',
+            style: TextStyle(color: _muted),
           ),
         ],
       ),

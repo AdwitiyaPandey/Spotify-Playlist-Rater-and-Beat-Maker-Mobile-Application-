@@ -26,11 +26,11 @@ class BottomNavigationWidget extends StatelessWidget {
         BottomNavigationBarItem(icon: Icon(Icons.analytics), label: 'Analytic'),
 
         BottomNavigationBarItem(
-          icon: Icon(Icons.compass_calibration),
+          icon: Icon(Icons.explore),
           label: 'Discover',
         ),
 
-        BottomNavigationBarItem(icon: Icon(Icons.explore), label: 'Beat Maker'),
+        BottomNavigationBarItem(icon: Icon(Icons.music_note), label: 'Beat Maker'),
 
         BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
       ],
