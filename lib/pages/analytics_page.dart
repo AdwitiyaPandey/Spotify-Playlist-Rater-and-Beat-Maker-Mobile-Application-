@@ -44,15 +44,20 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
               children: [
                 Icon(Icons.analytics_outlined, color: _green),
                 SizedBox(width: 12),
-                Text('Playlist Analysis',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
+                Text(
+                  'Playlist Analysis',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 20),
             _inputCard(),
+            const SizedBox(height: 16),
+            _playlistCard(),
           ],
         ),
       ),
@@ -77,6 +82,36 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: child,
+    );
+  }
+
+  Widget _playlistCard() {
+    return _box(
+      child: const Row(
+        children: [
+          Icon(Icons.album, color: _green, size: 40),
+          SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Gunter',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  '42 tracks • 2 hr 18 min',
+                  style: TextStyle(color: _muted),
+                ),
+                Text('Created by: Adwi', style: TextStyle(color: _muted)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
