@@ -20,16 +20,22 @@ void main() {
     expect(find.text('Playlist Analysis'), findsOneWidget);
   });
 
-  testWidgets('login page displays Loopxora sign-in options', (
+  testWidgets('login page displays the reference sign-in layout', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
     expect(find.text('Loopxora'), findsOneWidget);
-    expect(find.textContaining('Demo username:'), findsOneWidget);
+    expect(
+      find.text('Rate your playlist and improve your sound'),
+      findsOneWidget,
+    );
     expect(find.text('Login with Spotify'), findsOneWidget);
-    expect(find.text('Sign In'), findsOneWidget);
-    expect(find.text('Create an account'), findsOneWidget);
+    expect(find.text('Email / username'), findsOneWidget);
+    expect(find.text('Remember me'), findsOneWidget);
+    expect(find.text('Forgot Password?'), findsOneWidget);
+    expect(find.text('Sign In with Email'), findsOneWidget);
+    expect(find.text('Register Here'), findsOneWidget);
   });
 
   testWidgets('login page reports empty credentials', (
@@ -40,7 +46,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '');
     await tester.enterText(find.byType(TextField).last, '');
 
-    final signInButton = find.text('Sign In');
+    final signInButton = find.text('Sign In with Email');
     await tester.ensureVisible(signInButton);
     await tester.tap(signInButton);
     await tester.pumpAndSettle();
@@ -53,7 +59,9 @@ void main() {
   ) async {
     await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    await tester.tap(find.text('Sign In'));
+    await tester.enterText(find.byType(TextField).first, 'Adwi');
+    await tester.enterText(find.byType(TextField).last, '123456');
+    await tester.tap(find.text('Sign In with Email'));
     await tester.pumpAndSettle();
 
     expect(find.byType(BottomNavigationBar), findsOneWidget);
