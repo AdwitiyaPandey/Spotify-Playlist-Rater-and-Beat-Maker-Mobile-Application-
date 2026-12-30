@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dashboard_page.dart';
 import 'signup_page.dart';
+import '../widgets/loopxora_mark_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const SizedBox(height: 2),
-                        const Center(child: _LoopxoraMark()),
+                        const Center(child: LoopxoraMark()),
                         const SizedBox(height: 20),
                         const Text(
                           'Loopxora',
@@ -314,40 +315,6 @@ class _LoginPageState extends State<LoginPage> {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class _LoopxoraMark extends StatelessWidget {
-  const _LoopxoraMark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'Loopxora logo',
-      child: Container(
-        width: 86,
-        height: 86,
-        decoration: BoxDecoration(
-          color: const Color(0xFF1DB954),
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [_logoPill(), const SizedBox(width: 10), _logoPill()],
-        ),
-      ),
-    );
-  }
-
-  Widget _logoPill() {
-    return Container(
-      width: 15,
-      height: 42,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white, width: 1.5),
-        borderRadius: BorderRadius.circular(6),
       ),
     );
   }

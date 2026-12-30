@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spotify_playlist_rater/pages/dashboard_page.dart';
 import 'package:spotify_playlist_rater/pages/login_page.dart';
+import 'package:spotify_playlist_rater/pages/signup_page.dart';
 
 void main() {
   testWidgets('dashboard shows analytics for the Analytic tab', (
@@ -52,6 +53,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Enter your email and password.'), findsOneWidget);
+  });
+
+  testWidgets('signup page matches the Loopxora auth style', (
+    WidgetTester tester,
+  ) async {
+    var signInTapped = false;
+    await tester.pumpWidget(
+      MaterialApp(home: SignupPage(onSignIn: () => signInTapped = true)),
+    );
+
+    expect(find.text('Loopxora'), findsOneWidget);
+    expect(find.text('Sign up with Spotify'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNWidgets(4));
+    expect(find.text('Create Account'), findsOneWidget);
+
+    final signInLink = find.text('Sign In');
+    await tester.ensureVisible(signInLink);
+    await tester.tap(signInLink);
+    expect(signInTapped, isTrue);
   });
 
   testWidgets('successful sign-in opens the dashboard bottom navigation', (
