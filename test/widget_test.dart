@@ -1,10 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spotify_playlist_rater/main.dart';
 import 'package:spotify_playlist_rater/pages/dashboard_page.dart';
 import 'package:spotify_playlist_rater/pages/login_page.dart';
 import 'package:spotify_playlist_rater/pages/signup_page.dart';
 
 void main() {
+  testWidgets('app uses Space Mono as its global font', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.theme?.textTheme.bodyMedium?.fontFamily, 'SpaceMono');
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('dashboard shows analytics for the Analytic tab', (
     WidgetTester tester,
   ) async {
