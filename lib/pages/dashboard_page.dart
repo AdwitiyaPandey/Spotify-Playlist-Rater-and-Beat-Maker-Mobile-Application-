@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'analytics_page.dart';
+import 'discover_page.dart';
 import '../widgets/bottom_navigation_widget.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -27,7 +28,7 @@ class _DashboardPageState extends State<DashboardPage> {
         index: _selectedIndex,
         children: [
           const AnalyticsPage(),
-          const SizedBox.expand(),
+          const DiscoverPage(),
           const SizedBox.expand(),
           const SizedBox.expand(),
         ],

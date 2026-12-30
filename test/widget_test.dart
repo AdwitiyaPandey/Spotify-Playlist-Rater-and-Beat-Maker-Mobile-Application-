@@ -15,6 +15,16 @@ void main() {
     await tester.tap(find.text('Discover'));
     await tester.pump();
     expect(find.text('Playlist Analysis'), findsNothing);
+    expect(find.text('Discover Playlists'), findsOneWidget);
+    expect(find.text('Submit'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'focus');
+    await tester.tap(find.text('Clear'));
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      '',
+    );
 
     await tester.tap(find.text('Analytic'));
     await tester.pump();
